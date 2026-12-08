@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HR Simulation – Một ngày làm Nhân sự</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <div id="ui" hidden>
+    <header class="topbar panel">
+      <div class="clock">🕘 <b id="clock">08:00</b></div>
+      <div class="stat">⭐ <b id="score">0</b></div>
+      <div class="meter">😊 <div class="track"><div id="morale-fill" class="fill morale"></div></div><b id="morale-text">70</b></div>
+      <div class="meter">⚡ <div class="track"><div id="energy-fill" class="fill energy"></div></div><b id="energy-text">100</b></div>
+      <button type="button" class="btn icon" id="btn-sound" title="Âm thanh">🔊</button>
+      <button type="button" class="btn icon" id="btn-help" title="Tạm dừng / Hướng dẫn">⏸</button>
+    </header>
+    <aside class="tasks panel">
+      <h2>Việc cần làm <span id="task-count">0</span></h2>
+      <div id="task-list"></div>
+      <button type="button" class="btn primary wide" id="btn-auto">🚶 Tự đi tới (F)</button>
+      <button type="button" class="btn wide" id="btn-skip" hidden>⏩ Chờ việc tiếp theo</button>
+    </aside>
+    <canvas id="minimap" class="panel" width="276" height="210"></canvas>
+    <div id="actions"></div>
+  </div>
+  <div id="toasts" aria-live="polite"></div>
+
+  <div id="modal" class="overlay" hidden>
+    <div class="dialog">
+      <div class="dialog-head"><h2 id="modal-title"></h2><button type="button" class="btn icon" id="modal-close" title="Để sau">✕</button></div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="start" class="overlay soft">
+    <div class="dialog hero">
+      <p class="kicker">Công ty Sao Mai</p>
+      <h1>HR Simulation</h1>
+      <p>Bạn là chuyên viên Nhân sự. Từ <b>08:00 đến 17:30</b>, hãy xử lý hàng loạt công việc nhỏ và lớn: tuyển dụng, onboarding, chấm công, tính lương, hoà giải, đào tạo…</p>
+      <ul class="keys">
+        <li><kbd>W A S D</kbd> hoặc bấm xuống sàn để đi</li>
+        <li><kbd>E</kbd> làm việc / trò chuyện</li>
+        <li><kbd>F</kbd> tự đi tới việc đang chọn</li>
+        <li><kbd>Q</kbd> <kbd>R</kbd> hoặc kéo chuột để xoay · lăn chuột để zoom</li>
+      </ul>
+      <button type="button" class="btn primary big-btn" id="btn-start">Bắt đầu ngày làm việc ➜</button>
+    </div>
+  </div>
+
+  <div id="help" class="overlay" hidden>
+    <div class="dialog">
+      <h2>Tạm dừng</h2>
+      <ul class="keys">
+        <li>◆ <b class="gold">Vàng</b>: việc đang chọn · ◆ <b class="blue">Xanh</b>: việc khác</li>
+        <li>Chọn việc ở danh sách bên trái, đi theo chấm vàng trên sàn.</li>
+        <li><kbd>E</kbd> tương tác · <kbd>F</kbd> tự đi · <kbd>Q</kbd> <kbd>R</kbd> xoay · <kbd>Esc</kbd> tạm dừng</li>
+        <li>Năng lượng thấp sẽ đi chậm: ghé pantry uống cà phê.</li>
+        <li>Đồng hồ dừng khi bạn đang làm một việc.</li>
+      </ul>
+      <button type="button" class="btn primary wide" id="btn-help-close">Chơi tiếp</button>
+      <button type="button" class="btn wide" id="btn-finish">Tan làm sớm &amp; xem tổng kết</button>
+    </div>
+  </div>
+
+  <div id="end" class="overlay" hidden>
+    <div class="dialog">
+      <p class="kicker">Tổng kết ngày làm việc</p>
+      <div id="grade"></div>
+      <h2 id="end-title"></h2>
+      <p id="end-stats"></p>
+      <ul id="end-list"></ul>
+      <button type="button" class="btn primary wide" id="btn-replay">Chơi lại</button>
+    </div>
+  </div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/people.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/tasks.js"></script>
+  <script src="js/rules.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/furniture.js"></script>
+  <script src="js/characters.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/minigames.js"></script>
+  <script src="js/actors.js"></script>
+  <script src="js/decor.js"></script>
+  <script src="js/hud.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
